@@ -7,14 +7,14 @@
 }:
 python3Packages.buildPythonApplication {
   pname = "tabbyapi";
-  version = "0-unstable-2026-11-01";
+  version = "0-unstable-2026-12-20";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "theroyallab";
     repo = "tabbyAPI";
-    rev = "01f939c0ee10f10b5f5350047462effad01a4274";
-    hash = "sha256-Sgn7/WeLuby899gHpGNxnaTxsbYdq2yxpt3fNeLhpn8=";
+    rev = "d6c644d4db3b53fee10506fa2912d9f2629e9b77";
+    hash = "sha256-cDbjQibT0BHCGGbbE9zVbGTOwNIRaJXHfV9B3Qe8lM8=";
   };
 
   build-system = with python3Packages; [
@@ -62,22 +62,22 @@ python3Packages.buildPythonApplication {
   '';
 
   optional-dependencies = with python3Packages; {
-    dev = [
-      ruff
-    ];
+    # dev = [
+    #   ruff
+    # ];
     extras = [
-      infinity-emb
+      # infinity-emb
       sentence-transformers
     ];
   };
 
   postInstall = ''
     cp *.py $out/${python3Packages.python.sitePackages}/
-    cp -r {common,endpoints,backends,templates} $out/${python3Packages.python.sitePackages}/
+    cp -r {common,endpoints,backends} $out/${python3Packages.python.sitePackages}/
 
     # They are wanted during runtime
     mkdir -p $out/share/tabbyapi
-    cp -r sampler_overrides $out/share/tabbyapi/
+    cp -r sampler_overrides templates $out/share/tabbyapi/
   '';
 
   postFixup = ''
